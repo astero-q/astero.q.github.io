@@ -1,1 +1,1 @@
-# astero.q.github.io
+A page for publishing a resume.
