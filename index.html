@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Резюме — Иван Иванов</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background: #f4f6f9;
+      color: #2c3e50;
+      line-height: 1.6;
+      padding: 40px 16px;
+    }
+
+    .resume {
+      max-width: 860px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
+
+    /* Шапка */
+    .resume__header {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      padding: 36px 40px;
+      background: linear-gradient(135deg, #2c3e50, #34495e);
+      color: #fff;
+    }
+
+    .resume__avatar {
+      flex-shrink: 0;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: #ecf0f1;
+      color: #2c3e50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+      font-weight: 700;
+      border: 4px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .resume__name {
+      font-size: 30px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .resume__position {
+      font-size: 17px;
+      opacity: 0.85;
+      margin-bottom: 10px;
+    }
+
+    .resume__contacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 20px;
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .resume__contacts a {
+      color: #fff;
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.4);
+    }
+
+    .resume__contacts a:hover {
+      border-bottom-color: #fff;
+    }
+
+    /* Тело */
+    .resume__body {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 40px;
+      padding: 36px 40px 44px;
+    }
+
+    .section {
+      margin-bottom: 30px;
+    }
+
+    .section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section__title {
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: #3498db;
+      margin-bottom: 14px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #ecf0f1;
+    }
+
+    /* Навыки */
+    .skills {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skills li {
+      background: #eaf4fb;
+      color: #2471a3;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    /* Контакты в сайдбаре */
+    .info-list {
+      list-style: none;
+      font-size: 14px;
+    }
+
+    .info-list li {
+      margin-bottom: 8px;
+    }
+
+    .info-list li span {
+      display: block;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #95a5a6;
+      margin-bottom: 1px;
+    }
+
+    /* Опыт работы */
+    .job {
+      position: relative;
+      padding-left: 22px;
+      padding-bottom: 24px;
+      border-left: 2px solid #ecf0f1;
+    }
+
+    .job:last-child {
+      padding-bottom: 0;
+      border-left-color: transparent;
+    }
+
+    .job::before {
+      content: '';
+      position: absolute;
+      left: -7px;
+      top: 4px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #3498db;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 2px #3498db;
+    }
+
+    .job__header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 4px 16px;
+      margin-bottom: 2px;
+    }
+
+    .job__title {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .job__period {
+      font-size: 13px;
+      color: #7f8c8d;
+      white-space: nowrap;
+    }
+
+    .job__company {
+      font-size: 14px;
+      color: #3498db;
+      margin-bottom: 8px;
+    }
+
+    .job__duties {
+      list-style: none;
+      font-size: 14px;
+      color: #576574;
+    }
+
+    .job__duties li {
+      position: relative;
+      padding-left: 16px;
+      margin-bottom: 4px;
+    }
+
+    .job__duties li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: #3498db;
+    }
+
+    /* Образование */
+    .education-item {
+      margin-bottom: 16px;
+    }
+
+    .education-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .education-item__title {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .education-item__meta {
+      font-size: 13px;
+      color: #7f8c8d;
+    }
+
+    /* Адаптив */
+    @media (max-width: 720px) {
+      .resume__header {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px 24px;
+      }
+
+      .resume__contacts {
+        justify-content: center;
+      }
+
+      .resume__body {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 28px 24px 36px;
+      }
+
+      .resume__name {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="resume">
+
+    <!-- Шапка резюме -->
+    <header class="resume__header">
+      <div class="resume__avatar" aria-hidden="true">ИИ</div>
+      <div>
+        <h1 class="resume__name">Иван Иванов</h1>
+        <p class="resume__position">Frontend-разработчик</p>
+        <div class="resume__contacts">
+          <span>📞 +7 (900) 123-45-67</span>
+          <span>✉️ <a href="mailto:ivan@example.com">ivan@example.com</a></span>
+          <span>🌐 <a href="https://github.com/ivan" target="_blank" rel="noopener">github.com/ivan</a></span>
+          <span>📍 Москва</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Основная часть -->
+    <div class="resume__body">
+
+      <!-- Левая колонка -->
+      <aside>
+        <section class="section">
+          <h2 class="section__title">Навыки</h2>
+          <ul class="skills">
+            <li>HTML5</li>
+            <li>CSS3</li>
+            <li>JavaScript</li>
+            <li>TypeScript</li>
+            <li>React</li>
+            <li>Vue</li>
+            <li>Git</li>
+            <li>Figma</li>
+            <li>Webpack</li>
+            <li>Node.js</li>
+          </ul>
+        </section>
+
+        <section class="section">
+          <h2 class="section__title">Языки</h2>
+          <ul class="info-list">
+            <li><span>Русский</span>Родной</li>
+            <li><span>Английский</span>B2 — Upper-Intermediate</li>
+          </ul>
+        </section>
+
+        <section class="section">
+          <h2 class="section__title">Личные качества</h2>
+          <ul class="info-list">
+            <li>Ответственность</li>
+            <li>Внимание к деталям</li>
+            <li>Умение работать в команде</li>
+            <li>Быстрая обучаемость</li>
+          </ul>
+        </section>
+      </aside>
+
+      <!-- Правая колонка -->
+      <div>
+
+        <section class="section">
+          <h2 class="section__title">О себе</h2>
+          <p style="font-size:14px; color:#576574;">
+            Frontend-разработчик с 5-летним опытом создания адаптивных и производительных
+            веб-приложений. Специализируюсь на React и современных подходах к вёрстке.
+            Люблю чистый код и продуманный UX.
+          </p>
+        </section>
+
+        <section class="section">
+          <h2 class="section__title">Опыт работы</h2>
+
+          <article class="job">
+            <div class="job__header">
+              <h3 class="job__title">Senior Frontend Developer</h3>
+              <span class="job__period">2022 — н. в.</span>
+            </div>
+            <p class="job__company">ООО «Технологии будущего»</p>
+            <ul class="job__duties">
+              <li>Разработка SPA-приложений на React + TypeScript</li>
+              <li>Проектирование архитектуры фронтенда и code review</li>
+              <li>Оптимизация производительности и Core Web Vitals</li>
+              <li>Наставничество junior-разработчиков</li>
+            </ul>
+          </article>
+
+          <article class="job">
+            <div class="job__header">
+              <h3 class="job__title">Frontend Developer</h3>
+              <span class="job__period">2020 — 2022</span>
+            </div>
+            <p class="job__company">Студия «Веб-Мастер»</p>
+            <ul class="job__duties">
+              <li>Вёрстка по макетам Figma, адаптивность и кроссбраузерность</li>
+              <li>Разработка интерфейсов на Vue.js</li>
+              <li>Интеграция с REST API</li>
+              <li>Участие в планировании спринтов</li>
+            </ul>
+          </article>
+
+          <article class="job">
+            <div class="job__header">
+              <h3 class="job__title">Junior Frontend Developer</h3>
+              <span class="job__period">2019 — 2020</span>
+            </div>
+            <p class="job__company">Digital-агентство «Пиксель»</p>
+            <ul class="job__duties">
+              <li>Вёрстка лендингов и корпоративных сайтов</li>
+              <li>Поддержка и доработка существующих проектов</li>
+              <li>Работа с CMS (WordPress, Bitrix)</li>
+            </ul>
+          </article>
+        </section>
+
+        <section class="section">
+          <h2 class="section__title">Образование</h2>
+          <div class="education-item">
+            <p class="education-item__title">МГТУ им. Н. Э. Баумана</p>
+            <p class="education-item__meta">Информатика и вычислительная техника, бакалавр — 2019</p>
+          </div>
+          <div class="education-item">
+            <p class="education-item__title">Курс «React Professional»</p>
+            <p class="education-item__meta">Online-школа, 2021</p>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+  </main>
+
+</body>
+</html>
